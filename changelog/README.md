@@ -1,29 +1,13 @@
-# October
-
-### AI Tools
-
-#### Gaffa AI skills and Gaffa CLI, now available
-
-Your coding agent can now write and review Gaffa code, find information on a live website, debug a failing request, and prepare a support report when something goes wrong. The AI skills work in Claude Code, Codex, Cursor, GitHub Copilot, Antigravity, and Pi. Install them with one command using the Gaffa CLI, which also sets up the Gaffa docs MCP server for you:
-
-```shellscript
-npx @gaffa-dev/cli install
-```
-
-[Read the docs.](https://app.gitbook.com/s/Mlx6Dm0tMl9eKr0tbRvJ/)
-
-### Platform Improvements
-
-#### Improved reliability on complex sites
-
-We've been working on the browser infrastructure behind Gaffa's scraping browser. This means fewer failed requests and more reliable access to complex public sites, with no changes needed to your existing requests.
+# November
 
 ### Samples, Blog & Tutorials
 
-#### Why AI Adoption Is Fueling Demand for Better Web Data Extraction
+#### Scrape Websites with Claude Code and Gaffa
 
-We wrote a piece for SourceForge on how AI has changed the economics of web scraping. LLMs can now generate and fix selectors in seconds, but bot detection has evolved just as fast, and keeping a scraper running in production now means managing fingerprinting, proxies, sessions, and constant detection changes. The article covers why asking your agent to rebuild that infrastructure tends to make things worse, and why giving agents a dedicated retrieval layer keeps that complexity out of your codebase. [Read the article.](https://sourceforge.net/articles/why-ai-adoption-is-fueling-demand-for-better-web-data-extraction/)
+We published a walkthrough showing how the Gaffa AI skills help Claude Code build a working scraper from a single prompt. It checks the live page, tests its requests, and verifies the data before handing you the script. Read the [blog](https://gaffa.dev/blog/how-to-scrape-websites-with-claude-code-and-gaffa).
 
-#### Scrape Twitter (X) Without an Account
+### AI Tools
 
-We published a tutorial on scraping public tweets with Python and Gaffa’s `capture_dom` action, with no X login, developer credentials, or local browser. It walks through using `wait` to load the profile, collecting tweet URLs from the captured HTML, and saving each post’s text, timestamp, and engagement counts as JSON. It also covers how to get an exact UTC timestamp from the tweet ID itself. The full code is on GitHub. [Read the blog.](https://gaffa.dev/blog/how-to-scrape-twitter-without-authentication-using-gaffa)
+#### Agent setup from the homepage
+
+You can now hand Gaffa setup to your coding agent. Click **Agent setup** on the homepage to copy the prompt, and your agent follows our [agents.md](https://gaffa.dev/agents.md) guide to install Gaffa, set up your API key safely, and run your first request.
