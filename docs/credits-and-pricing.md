@@ -1,8 +1,27 @@
 # Credits and Pricing
 
-{% hint style="info" %}
-View our current pricing plans on the Gaffa [homepage](https://gaffa.dev/#pricing)
-{% endhint %}
+## Plans
+| Feature | Starter | Startup | Growth |
+| --- | --- | --- | --- |
+| Price | $29/month | $99/month | $249/month |
+| Browser Request API | ✓ | ✓ | ✓ |
+| Credits | 9,000 | 35,000 | 100,000 |
+| Concurrent Requests | 1 | 3 | 10 |
+| Max. Request Runtime | 1 minute | 2 minutes | 5 minutes |
+| Data Retention | 7 days | 30 days | 3 months |
+| Residential Proxies | ✓ | ✓ | ✓ |
+
+## Plan Descriptions
+- Starter: For small and personal projects.
+- Startup: Power your startup with automated web data access.
+- Growth: For projects ready to scale.
+
+## Pay-as-you-go Credits
+| Option | Price |
+| --- | --- |
+| 5,000 credits | $20 |
+
+Credits can be purchased standalone or added to an existing plan. They come with the same allowances as the Starter plan.
 
 ## Browser Requests
 
