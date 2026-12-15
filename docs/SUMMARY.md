@@ -4,7 +4,7 @@
 * [Get Started](get-started.md)
 * [Credits and Pricing](credits-and-pricing.md)
 
-## Features
+## <i class="fa-wrench">:wrench:</i> Features
 
 * [Browser Requests](features/browser-requests/README.md)
   * [Parameters](features/browser-requests/parameters.md)
@@ -43,7 +43,7 @@
 * [Mapping Requests](features/mapping-requests.md)
 * [Data Retention](features/data-retention.md)
 
-## Tutorials
+## <i class="fa-person-chalkboard">:person-chalkboard:</i> Tutorials
 
 * [Convert any webpage into LLM-ready Markdown using Gaffa](tutorials/convert-any-webpage-into-llm-ready-markdown-using-gaffa.md)
 * [Capture a full-height screenshot of a webpage](tutorials/capture-a-full-height-screenshot-of-a-webpage.md)
@@ -51,7 +51,11 @@
 * [Extract and Fill Web Forms Automatically Using Gaffa](tutorials/extract-and-fill-web-forms-automatically-using-gaffa.md)
 * [Using the Gaffa LLMs.txt File with Your AI Assistant](tutorials/using-the-gaffa-llms.txt-file-with-your-ai-assistant.md)
 
-## API Reference
+## INTEGRATIONS
+
+* [n8n](integrations/n8n.md)
+
+## <i class="fa-code">:code:</i> API Reference
 
 * [API Reference](api-reference/api-reference.md)
 * [API Authentication](api-reference/api-authentication.md)
