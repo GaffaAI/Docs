@@ -34,10 +34,11 @@ On a self-hosted instance, you can also install by package name. Go to **Setting
 
 If you can run commands on the machine that hosts n8n, you can install with npm instead. Stop n8n, then run:
 
-<pre class="language-bash"><code class="lang-bash"><strong>mkdir -p ~/.n8n/nodes
-</strong><strong>cd ~/.n8n/nodes
-</strong>npm install @gaffa-dev/n8n-nodes-gaffa
-</code></pre>
+```bash
+mkdir -p ~/.n8n/nodes
+cd ~/.n8n/nodes
+npm install @gaffa-dev/n8n-nodes-gaffa
+```
 
 Start n8n again and search for **Gaffa** in the nodes panel.
 
