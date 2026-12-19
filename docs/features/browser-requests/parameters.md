@@ -91,6 +91,7 @@ Whether it actually succeeded is a separate question, answered by the `error` fi
 * Your plan caps request runtime, and the cap differs for sync and async requests. Read more about [Time Limit](settings.md#time-limit).
 * A request that gets cut off for running too long isn't billed for the attempt.
 * Results are kept for as long as your plan's data retention period, after which the `id` can no longer be used to fetch them. See [data retention](../data-retention.md#retention-by-plan) for details.
+* Sync and async requests share your plan's concurrency limit. When it's reached, sync requests are rejected, and async requests wait in a queue. See [Concurrency and Queueing](concurrency-and-queueing.md).
 
 <details>
 

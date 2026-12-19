@@ -28,7 +28,7 @@ _This feature currently works for online PDFs and web page text._
 
 ### Parameters
 
-<table data-full-width="false"><thead><tr><th width="212">Name</th><th width="130">Type</th><th width="108" data-type="checkbox">Required</th><th>Description</th></tr></thead><tbody><tr><td><code>data_schema_id</code></td><td><code>string</code></td><td>true</td><td>The id of the data schema you have defined that you want to transform the content into.<br><br><strong>You must provide a <code>data_schema</code> or <code>data_schema_id</code> with your request.</strong></td></tr><tr><td><code>data_schema</code></td><td><code>json</code></td><td>true</td><td><p>A JSON object describing the data_schema you want to transform the content into.<br></p><p><strong>You must provide a <code>data_schema</code> or <code>data_schema_id</code> with your request.</strong></p></td></tr><tr><td><code>instruction</code></td><td><code>string</code></td><td>false</td><td>A custom instruction, in addition to any detail you have added to the data schema, that you want to include with this particular parse.</td></tr><tr><td><code>model</code></td><td><code>string</code></td><td>false</td><td>The AI model you wish to use to parse the content into JSON. <br><strong>Default:</strong> <code>gpt-4o-mini</code><br><strong>Accepted</strong>: <code>["gpt-4o-mini"]</code></td></tr><tr><td><code>input_token_cap</code></td><td><code>int</code></td><td>false</td><td>The max number of source input tokens that will be passed to the AI model to parse. This can be used to prevent unnecessary credit usage. If your source input is longer than the token cap, it will be abbreviated.<br><strong>Default:</strong> 1,000,000</td></tr><tr><td><code>selector</code></td><td><code>string</code></td><td>false</td><td>The <a href="../selectors.md">selector</a> that defines an element you want to parse the content of - this is useful if you are only interested in the contents of a certain element.</td></tr><tr><td><code>output_type</code></td><td><code>string</code></td><td>false</td><td>Should the action output be saved to a file where a URL will be returned or should the parsed  JSON object be included directly in the request.<br><br><strong>Default:</strong> <code>file</code><br><strong>Accepted</strong>: <code>["file", "inline"]</code></td></tr><tr><td><code>max_pages</code></td><td><code>int</code></td><td>false</td><td>If you are parsing a <strong>PDF</strong> you can specify this parameter to limit the number of pages that are passed to the LLM.<br><br><strong>Default:</strong> no limit</td></tr></tbody></table>
+<table data-full-width="false"><thead><tr><th width="212">Name</th><th width="130">Type</th><th width="108" data-type="checkbox">Required</th><th>Description</th></tr></thead><tbody><tr><td><code>data_schema_id</code></td><td><code>string</code></td><td>true</td><td>The id of the data schema you have defined that you want to transform the content into.<br><br><strong>You must provide a <code>data_schema</code> or <code>data_schema_id</code> with your request.</strong></td></tr><tr><td><code>data_schema</code></td><td><code>json</code></td><td>true</td><td><p>A JSON object describing the data_schema you want to transform the content into.<br></p><p><strong>You must provide a <code>data_schema</code> or <code>data_schema_id</code> with your request.</strong></p></td></tr><tr><td><code>instruction</code></td><td><code>string</code></td><td>false</td><td>A custom instruction, in addition to any detail you have added to the data schema, that you want to include with this particular parse.</td></tr><tr><td><code>model</code></td><td><code>string</code></td><td>false</td><td>The AI model you wish to use to parse the content into JSON. <br><strong>Default:</strong> <code>gpt-4o-mini</code><br><strong>Accepted</strong>: <code>["gpt-4o-mini"]</code></td></tr><tr><td><code>input_token_cap</code></td><td><code>int</code></td><td>false</td><td>Limits how much of the page is sent to the AI model, in tokens (1 token is about 4 characters). Gaffa reads the page from the top and stops when it reaches the cap. Anything after that point isn't sent. A lower cap makes parsing faster and cheaper. Caps above 60,000 tokens have no effect, because pages over 240,000 characters are rejected. See <a href="parse-json.md#limits-and-errors">Limits and errors</a>.</td></tr><tr><td><code>selector</code></td><td><code>string</code></td><td>false</td><td>The <a href="../selectors.md">selector</a> that defines an element you want to parse the content of - this is useful if you are only interested in the contents of a certain element.</td></tr><tr><td><code>output_type</code></td><td><code>string</code></td><td>false</td><td>Should the action output be saved to a file where a URL will be returned or should the parsed  JSON object be included directly in the request.<br><br><strong>Default:</strong> <code>file</code><br><strong>Accepted</strong>: <code>["file", "inline"]</code></td></tr><tr><td><code>max_pages</code></td><td><code>int</code></td><td>false</td><td>If you are parsing a <strong>PDF</strong> you can specify this parameter to limit the number of pages that are passed to the LLM.<br><br><strong>Default:</strong> no limit</td></tr></tbody></table>
 
 See [universal parameters](./#universal-parameters).
 
@@ -310,6 +310,29 @@ Simple List Extraction
   ]
 }
 ```
+
+### Limits and errors
+
+`parse_json` can read up to 240,000 characters (about 60,000 tokens) of page content. If the page is longer, the action fails, unless you set `input_token_cap` low enough to bring it under the limit.
+
+To parse a large page, either:
+
+* add a `selector` so the model only gets the part of the page you need, or
+* set `input_token_cap` so the model reads the page from the top and stops when it reaches the cap.
+
+When `parse_json` fails, the request shows `"error": "action_failed"`. Check the `parse_json` action's own `error` to see why it failed:
+
+```json
+{
+  "type": "parse_json",
+  "error": "Page too large to parse (over 240,000 characters)"
+}
+```
+
+| Error                                               | When it happens                                                                                                                                                               |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Page too large to parse (over 240,000 characters)` | The content is over 240,000 characters, after any `input_token_cap`. Add a `selector` or set `input_token_cap`.                                                               |
+| `Parse timed out (over 90 seconds)`                 | The model took longer than 90 seconds to parse the content, usually because the schema asks for a lot of data back. Ask for fewer fields or parse a smaller part of the page. |
 
 ### Pricing
 
