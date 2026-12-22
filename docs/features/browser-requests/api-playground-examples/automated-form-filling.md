@@ -72,4 +72,4 @@ Gaffa can help automatically fill out your forms!
 
 ## Read More
 
-Read more about screen recording here (TODO).
+Read more about [screen recording.](../settings.md#screen-recording)

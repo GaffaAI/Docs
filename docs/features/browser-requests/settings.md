@@ -10,7 +10,7 @@ The `settings` object in your browser request allows you to configure various as
 
 By specifying `record_request`, you can ask Gaffa to screen record your automation and return a video in the response, allowing you to view the magic happening or to debug your automation.
 
-Recording requests come at an [additional cost](../../credits-and-pricing.md).
+Recording doubles the cost of browser time, from 1 credit to 2 credits per 30 seconds. See [Credits and Pricing](../../credits-and-pricing.md). The video is hosted by Gaffa and kept for your plan's [data retention](../data-retention.md) period. After that, its link stops working, so download any recording you want to keep before then.
 
 **Example:**
 

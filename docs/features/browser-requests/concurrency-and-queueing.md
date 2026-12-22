@@ -24,7 +24,7 @@ This page covers browser requests (`POST /v1/browser/requests`). For how long a 
 
 ### Limits by plan
 
-<table><thead><tr><th width="145.21807861328125">Plan</th><th width="189">Maximum requests that can run at once (concurrency limit)</th><th width="211">Longest time a request can run (maximum runtime)</th><th>Maximum requests that can wait in the queue (queue size)</th></tr></thead><tbody><tr><td>Pay As You Go</td><td>1</td><td>60 seconds</td><td>10</td></tr><tr><td>Starter</td><td>1</td><td>60 seconds</td><td>10</td></tr><tr><td>Startup</td><td>3</td><td>2 minutes</td><td>15</td></tr><tr><td>Growth</td><td>10</td><td>5 minutes</td><td>20</td></tr></tbody></table>
+<table><thead><tr><th width="145.21807861328125">Plan</th><th width="189">Maximum requests that can run at once (concurrency limit)</th><th width="211">Longest time a request can run (maximum runtime)</th><th>Maximum requests that can wait in the queue (queue size)</th></tr></thead><tbody><tr><td>Pay As You Go</td><td>1</td><td>60 seconds</td><td>10</td></tr><tr><td>Starter</td><td>1</td><td>60 seconds</td><td>10</td></tr><tr><td>Startup</td><td>3</td><td>2 minutes</td><td>15</td></tr><tr><td>Growth</td><td>10</td><td>5 minutes for async requests, 2 minutes for sync requests</td><td>20</td></tr></tbody></table>
 
 {% hint style="info" %}
 To see how the queue size is calculated, read [How many requests can wait in the queue](concurrency-and-queueing.md#how-many-requests-can-wait-in-the-queue).
@@ -101,10 +101,10 @@ Take the Startup plan. It runs 3 requests at once, and each one can take up to 2
 That's where the queue sizes in [Limits by plan](concurrency-and-queueing.md#limits-by-plan) come from:
 
 ```
-requests that can wait = requests running at once × (10 minutes ÷ longest a request can run)
+requests that can wait = requests running at once × (10 minutes ÷ longest an async request can run)
 ```
 
-The queue size depends on your plan's longest runtime, not on the `time_limit` you set on each request.
+The queue size depends on your plan's longest async runtime, not on the `time_limit` you set on each request.
 
 If you send an async request when the queue is already full, it's rejected straight away.
 

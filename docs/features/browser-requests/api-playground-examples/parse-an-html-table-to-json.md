@@ -60,7 +60,6 @@ The `parse_table` action returns an `output` URL pointing to the extracted JSON:
     "credit_usage": 0,
     "http_status_code": 200,
     "from_cache": false,
-    "data_deleted": false,
     "started_at": "2026-11-24T18:27:51.1631567Z",
     "completed_at": "2026-11-24T18:27:55.4462851Z",
     "running_time": "00:00:04.2831284",

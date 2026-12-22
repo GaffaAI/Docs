@@ -51,7 +51,7 @@ By default, browser requests run synchronously: the request waits and hands back
 
 Sync suits quick, predictable jobs where you'd rather not check back at all. Async is the better fit for anything that might run a while. A synchronous request holds a connection open for as long as it runs, and most tools time out well before a long job finishes, so a slow sync request risks getting cut off partway through even if Gaffa itself would have completed it. If a job might run long, use async.
 
-When you set `async: true`, running the request gives you back just enough to track it: an `id` and a pending status, not a result yet.
+When you set `async: true`, running the request gives you back just enough to track it: an `id` and a `pending` or `queued` status, not a result yet.
 
 **Response:**
 
@@ -78,13 +78,16 @@ curl --location "https://api.gaffa.dev/v1/browser/requests/{id}" \
   --header "X-API-Key: YOUR_API_KEY"
 ```
 
-Keep checking back until it's done. There are two states:
+Keep checking back until it's done. A request can be in one of four states:
 
-1. `state: "pending"` — still running. Check back again shortly.
-2. `state: "completed"` — finished. Your result is included, along with everything your actions produced.
+1. `state: "queued"` — waiting to start, because you've reached your plan's concurrency limit. Check back again shortly.
+2. `state: "pending"` — still running. Check back again shortly.
+3. `state: "completed"` — finished. Your result is included, along with everything your actions produced.
+4. `state: "failed"` — never ran, for example because it didn't start in time. The `error` and `error_reason` fields tell you why.
 
-`state` tracks the request's lifecycle within Gaffa, not the outcome of your automation. `"pending"` means it's still running. `"completed"` means Gaffa has finished processing it, your actions ran (or were cancelled), and the result is ready, either way.\
-Whether it actually succeeded is a separate question, answered by the `error` field, not by `state`. A request that failed or was cancelled partway through is still `"completed"`.
+`state` tracks the request's lifecycle within Gaffa, not the outcome of your automation. `"completed"` means Gaffa has finished processing it, your actions ran (or were cancelled), and the result is ready, either way.
+
+Whether your automation actually succeeded is a separate question, answered by the `error` field, not by `state`. A request with a failed action, or one that was cancelled partway through, is still `"completed"`. See [Concurrency and Queueing](concurrency-and-queueing.md) for when requests are queued or fail without running.
 
 #### A couple of things worth knowing
 
@@ -152,7 +155,7 @@ A normal, successful synchronous (`async: false`) request. The full result comes
 
 #### Scenario 2: async doesn't hand you the result the same way
 
-For an asynchronous request (`async: true`), the result doesn't come back in one go like this. The initial call returns only an `id` and a pending status—you then have to poll a separate endpoint to find out when it's done and get the real result.
+For an asynchronous request (`async: true`), the result doesn't come back in one go like this. The initial call returns only an `id` and a `pending` or `queued` status—you then have to poll a separate endpoint to find out when it's done and get the real result.
 
 **Polling in full**
 
@@ -163,7 +166,7 @@ GET /v1/browser/requests/{id}
 X-API-Key: YOUR_API_KEY
 ```
 
-Poll at an interval until the request reaches a terminal state. While still running, `state` shows `"pending"`. Once finished, `state` becomes `"completed"`.
+Poll at an interval until the request reaches a terminal state. While it's waiting or running, `state` shows `"queued"` or `"pending"`. Once finished, `state` becomes `"completed"`, or `"failed"` if the request never ran.
 
 Response:
 
@@ -177,7 +180,7 @@ Response:
 }
 ```
 
-Once terminal, `state` is `"completed"` either way — success is signalled by the absence of `error`, failure by its presence:
+If the request ran, `state` is `"completed"` either way — success is signalled by the absence of `error`, failure by its presence:
 
 Response:
 

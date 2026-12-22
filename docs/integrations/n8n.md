@@ -115,7 +115,7 @@ Gaffa requests run asynchronously. By default, the node submits the request, che
 
 <table><thead><tr><th width="186.7371826171875">Option</th><th width="182.29052734375">Default</th><th>What it does</th></tr></thead><tbody><tr><td>Poll Interval</td><td>2000 ms</td><td>Time between status checks</td></tr><tr><td>Poll Timeout</td><td>120000 ms</td><td>How long the node waits before it stops and reports a timeout. If you raise Time Limit, raise this too</td></tr></tbody></table>
 
-To return immediately instead, turn off **Wait for Completion**. The node then returns the request with its `id` and a `pending` or `running` state.
+To return immediately instead, turn off **Wait for Completion**. The node then returns the request with its `id` and a `pending` or `queued` state.
 
 The Gaffa node has no operation for checking a request later. To get the result, add an **HTTP Request** node:
 
@@ -123,7 +123,7 @@ The Gaffa node has no operation for checking a request later. To get the result,
 * **URL:** `https://api.gaffa.dev/v1/browser/requests/{{ $json.id }}`
 * **Send Headers:** on, with a header named `X-API-Key` set to your Gaffa API key
 
-Check the `state` field in the response. When it is no longer pending or running, the request has finished. See [Get a browser request](../api-reference/get-v1-browser-requests-id.md) for the full response.
+Check the `state` field in the response. When it is no longer `pending` or `queued`, the request has finished. See [Get a browser request](../api-reference/get-v1-browser-requests-id.md) for the full response.
 
 ### Credits and limits
 
