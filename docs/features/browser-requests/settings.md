@@ -189,11 +189,13 @@ Response:
 {
   "error": {
     "type": "browser_request",
-    "code": "sync_request_too_long",
-    "message": "The maximum allowed time limit for a synchronous request with your plan is xxxms, use an async request for longer time limits"
+    "code": "time_limit_too_long",
+    "message": "The maximum allowed time limit for a synchronous request with your plan is 120000ms, use an async request for time limits up to 300000ms"
   }
 }
 ```
+
+This example is from the Growth plan, where sync requests can run for up to 2 minutes and async requests for up to 5 minutes. If you go over your plan's overall limit instead, the `code` is the same, but the `message` gives that limit, for example `"The maximum time limit for your plan is 60000ms"`.
 
 #### Scenario 3: no `time_limit` set
 
