@@ -2,7 +2,8 @@
 
 ## 2026
 
-* [November](README.md)
+* [December](README.md)
+* [November](<README (3).md>)
 * [October](<README (2).md>)
 * [September](<README (1).md>)
 * [August](<README (1) (1).md>)
