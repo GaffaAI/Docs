@@ -39,9 +39,7 @@ To set up the skills and the docs MCP server in one step, run `npx @gaffa-dev/cl
 
 ### Where to start
 
-* **Want everything set up in one command?** Use the [Gaffa CLI](tools/gaffa-cli.md).
-* **Building with Gaffa in a coding agent?** Install the [AI skills](tools/gaffa-ai-skills.md).
-* **Want your assistant to look things up in the docs?** Connect the [docs MCP server](tools/gaffa-docs-mcp-server.md).
-* **Want your assistant to run Gaffa requests for you?** Connect the [Gaffa MCP server](tools/gaffa-mcp-server.md).
-* **Using a chat assistant without MCP?** Use [llms.txt](https://gaffa.dev/docs/llms-full.txt).
-
+* **To set up the AI skills in one command,** use the [Gaffa CLI](tools/gaffa-cli.md). It installs the skills in your coding tools and connects the docs MCP server for you.
+* **If you only want your AI agent to read the Gaffa docs,** connect the [docs MCP server](tools/gaffa-docs-mcp-server.md). It can look things up, but it can't run requests.
+* **If you want your AI agent to run Gaffa requests, debug them, and help you report issues,** connect the [Gaffa MCP server](tools/gaffa-mcp-server.md) or install the [AI skills](tools/gaffa-ai-skills.md). With the Gaffa MCP server, you sign in to your Gaffa account, so you don't need an API key. The AI skills also help you write and debug your code, but you need to set an API key.
+* **If you're using an AI tool without skills or MCP,** use [llms.txt](https://gaffa.dev/docs/llms-full.txt). Paste it into your chat to give the AI context about Gaffa.
